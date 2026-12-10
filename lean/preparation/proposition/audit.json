@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The witness size is unrestricted in the statement. The empty graph cannot furnish a quartic factor of its domination polynomial 1.",
+      "clause": "finite-connected-graph",
+      "conclusion": "A single connected finite graph meeting the factor conditions suffices to affirm the existence claim.",
+      "definitions": "A finite vertex set can be reindexed by Fin n. SimpleGraph encodes symmetric, loopless adjacency.",
+      "dependencies": "The graph clause uses Mathlib SimpleGraph, Fin and graph connectedness. Reindexing preserves adjacency and connectedness.",
+      "hypotheses": "Connectedness is an explicit conjunct on the selected graph, as in Proposition 6.3.",
+      "nonvacuity": "The fixed Trureturing declaration supplies a connected witness on Fin 8 for the complete conjunction.",
+      "quantifiers": "The existential binders select a natural number n, a simple graph on Fin n, and a rational polynomial jointly.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno set the connected irreducible-factor scope in Proposition 6.3 on page 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and constant polynomials fail the degree-four condition. Multiplying a quartic by a nonzero rational scalar preserves its roots and splitting field.",
+      "clause": "monic-irreducible-quartic",
+      "conclusion": "The three conjuncts compel the chosen p to be a monic irreducible quartic in the rational polynomial ring.",
+      "definitions": "The binder ℚ[X] fixes rational coefficients. Monic says the leading coefficient is one, and natDegree counts the degree.",
+      "dependencies": "Monic, natDegree and Irreducible are Mathlib notions in the declared coefficient ring ℚ[X].",
+      "hypotheses": "The source asks about irreducible factors of degree four. A rational factor can be divided by its nonzero leading coefficient to make it monic.",
+      "nonvacuity": "The upstream theorem supplies a polynomial satisfying p.Monic, p.natDegree = 4 and Irreducible p simultaneously.",
+      "quantifiers": "The same existentially quantified p is used in the degree, irreducibility, divisibility and action clauses.",
+      "scope_and_credit": "The degree and irreducibility derive from the factor discussion in Proposition 6.3. Monicity fixes the representative of the factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set always passes the filter. The empty subset passes exactly when the vertex set is empty.",
+      "clause": "dominating-subset",
+      "conclusion": "The filter retains precisely the dominating subsets defined at the beginning of Section 4.",
+      "definitions": "The finite powerset enumerates the subsets of the vertex set. The predicate is membership of v or adjacency to a member of S.",
+      "dependencies": "Finset.univ.powerset supplies subset enumeration. The predicate uses the given SimpleGraph adjacency relation.",
+      "hypotheses": "Every vertex outside S must have a neighbor in S. Every vertex in S already satisfies the first disjunct.",
+      "nonvacuity": "The full vertex set gives a concrete member of the family summed over, including for the connected witness.",
+      "quantifiers": "The filter checks all vertices v in Fin n and, when required, selects some adjacent vertex w in the current subset S.",
+      "scope_and_credit": "The membership or neighbor condition translates the authors’ definition on page 9, lines 462–464 of the archived text.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set contributes one term of degree n. When n is zero the only term has exponent zero.",
+      "clause": "domination-polynomial",
+      "conclusion": "The resulting polynomial is the ordinary D(G,X) from Section 4, with the same count for every coefficient.",
+      "definitions": "In the paper d_k(G) counts dominating subsets of size k. Grouping the Lean terms by S.card gives the coefficient d_k(G).",
+      "dependencies": "The definition combines Finset summation, exponentiation of Polynomial.X and the cardinality of a finite set.",
+      "hypotheses": "The sum uses the domination predicate from the preceding clause and coefficients in the integer polynomial ring.",
+      "nonvacuity": "At least the full vertex set contributes, so the construction gives a monic polynomial and a meaningful divisibility condition.",
+      "quantifiers": "The sum ranges over all filtered finite subsets, and each term has exponent equal to the size of its subset.",
+      "scope_and_credit": "The ordinary domination polynomial is defined by the external paper on page 9, lines 462–469. The frozen definition follows that enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The optional omission of powers of X in Section 4 leaves this quartic divisor test equivalent because irreducible quartics are coprime to X.",
+      "clause": "rational-divisibility",
+      "conclusion": "The Lean divisibility relation points from p to the mapped domination polynomial and asserts existence of a rational polynomial cofactor.",
+      "definitions": "Polynomial.map along the integer-to-rational algebra map realizes D(G,X) in the rational polynomial ring.",
+      "dependencies": "The clause uses Polynomial.map, algebraMap ℤ ℚ and the divisibility relation on ℚ[X].",
+      "hypotheses": "The selected rational polynomial must be a monic irreducible quartic, and the chosen graph is connected.",
+      "nonvacuity": "The upstream theorem provides divisibility for the same connected graph and the same irreducible quartic used in the action clause.",
+      "quantifiers": "The factor p and domination polynomial both depend on the same witness pair in the existential statement.",
+      "scope_and_credit": "Proposition 6.3 sets the irreducible-factor scope. The Trureturing declaration supplies the later positive witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A rational irreducible quartic has four distinct roots in its splitting field by characteristic zero and splitting.",
+      "clause": "faithful-splitting-field-action",
+      "conclusion": "Function.Injective expresses faithfulness of the action, as two automorphisms inducing the same permutation must coincide.",
+      "definitions": "Gal.galActionHom sends an automorphism of the splitting field over ℚ to its permutation of the root set in that field.",
+      "dependencies": "The formalization uses Mathlib splitting fields, rootSet, SplittingField.splits and Gal.galActionHom.",
+      "hypotheses": "SplittingField.splits supplies the splitting instance. The root set uses classical decidable equality. Irreducibility over ℚ implies separability.",
+      "nonvacuity": "The action is on a set of four elements generated by the chosen quartic, and the upstream witness gives the injectivity conjunct.",
+      "quantifiers": "The injectivity assertion applies to every pair of automorphisms in the Galois group of the chosen p.",
+      "scope_and_credit": "The authors explain the faithful root action in Section 1, lines 36–43, and use its transitive permutation representation in Section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A proper even subgroup would fail equality. A relabeling of the four roots preserves the sign and the alternating subgroup.",
+      "clause": "full-alternating-image",
+      "conclusion": "The exact image equality gives containment in the even permutations and realization of every even permutation.",
+      "definitions": "alternatingGroup on the root subtype is the subgroup of even permutations on that set of four roots.",
+      "dependencies": "The clause uses the range subgroup of the Mathlib group homomorphism and alternatingGroup on the actual root set.",
+      "hypotheses": "The image is taken for the same splitting-field action and the same degree-four irreducible rational p as above.",
+      "nonvacuity": "The upstream proof supplies equality with alternatingGroup for its quartic, yielding the full alternating action of order twelve.",
+      "quantifiers": "Equality of the subgroups asserts for every root permutation that belonging to the image is equivalent to being even.",
+      "scope_and_credit": "Page 16 after Proposition 6.3 names the open A₄ case in the factor setting. Trureturing later supplies a positive solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5834ff3722c7047448f864d9d7d6d16353c58df4c86fa5f8af32ebd6ff5f2c92",
+  "repository": "lean4human/L4H-20261210-191151-4743-CosmeAlvarezZentenoAlternatingQuarticDomination",
+  "reviewer_operation": "site-review-cB_zK6fcpUdl3g62sknviXQ9_fmr38tgClgOHFPdiFg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 paper identifies the alternating quartic as a missing irreducible-factor case in Proposition 6.3 and the next paragraph on page 16. Section 1 gives the faithful splitting-field action and Section 4 gives the dominating-set count. The seven clauses account for the existential connected graph, the normalized irreducible quartic, the definition of dominance, the polynomial count, rational divisibility, faithful action and exact alternating image. The frozen README and Target encode all these obligations, with the degree interpreted as the degree of the factor.",
+  "source_digest": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23",
+  "target_id": "proposition"
+}
