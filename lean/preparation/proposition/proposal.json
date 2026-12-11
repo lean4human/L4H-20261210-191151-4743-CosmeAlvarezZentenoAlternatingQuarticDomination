@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$",
+      "id": "finite-connected-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : ℚ[X]),\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a monic irreducible polynomial $p\\in\\mathbb{Q}[X]$ of degree four",
+      "id": "monic-irreducible-quartic",
+      "lean_fragment": "    G.Connected ∧ p.Monic ∧ p.natDegree = 4 ∧ Irreducible p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ dominates $G$ if every vertex outside $S$ has a neighbor in $S$.",
+      "id": "dominating-subset",
+      "lean_fragment": "  let dominatingSets := Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n    ∀ v, v ∈ (S : Set (Fin n)) ∨ ∃ w ∈ (S : Set (Fin n)), G.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary domination polynomial is $D(G,X)=\\sum_{S\\text{ dominates }G}X^{|S|}$",
+      "id": "domination-polynomial",
+      "lean_fragment": "  exact ∑ S ∈ dominatingSets, (X : ℤ[X]) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$ divides $D(G,X)$ in $\\mathbb{Q}[X]$",
+      "id": "rational-divisibility",
+      "lean_fragment": "p ∣ (cosmeAlvarezZentenoDominationPolynomial G).map (algebraMap ℤ ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ acts faithfully on the four roots of $p$",
+      "id": "faithful-splitting-field-action",
+      "lean_fragment": "      letI : Fact ((p.map (algebraMap ℚ p.SplittingField)).Splits) :=\n        ⟨SplittingField.splits p⟩\n      letI : DecidableEq (p.rootSet p.SplittingField) := Classical.decEq _\n      Function.Injective (Gal.galActionHom p p.SplittingField)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its image is required to contain every even permutation and to consist entirely of even permutations.",
+      "id": "full-alternating-image",
+      "lean_fragment": "        (Gal.galActionHom p p.SplittingField).range =\n          alternatingGroup (p.rootSet p.SplittingField)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-801bb8265450a08bacfd2f0ca5a324d3866298eb",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes existence of a connected graph and a quartic divisor whose splitting-field action is faithful and has the entire alternating subgroup as its image.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno identify this open factor case after Proposition 6.3 in arXiv:2611.37797v1. Trureturing contributors gave the later eight-vertex witness in the fixed declaration.",
+      "motivation": "The question asks which transitive permutation groups occur on the roots of irreducible factors of domination polynomials. Section 6 isolates the alternating quartic case.",
+      "statement": "Does there exist a finite connected simple graph $G$ and a monic irreducible polynomial $p\\in\\mathbb{Q}[X]$ of degree four such that $p$ divides $D(G,X)$ in $\\mathbb{Q}[X]$, and the Galois group of the splitting field of $p$ over $\\mathbb{Q}$ acts faithfully on the four roots of $p$ with image the full alternating group $A_4$?",
+      "title": "An alternating quartic factor of a domination polynomial"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化了连通图与四次因子的存在性。分裂域的伽罗瓦群须忠实作用于因子的四个根，作用像须等于完整交错子群。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在 arXiv:2611.37797v1 的命题 6.3 后列出此未解因子情形。Trureturing 贡献者后来在固定声明中给出了八顶点例图。",
+      "motivation": "这项问题研究支配多项式的不可约因子的根上可以出现哪些传递置换群。原文第 6 节留下四次交错群的情形。",
+      "statement": "是否存在有限连通简单图 $G$ 和四次首一不可约多项式 $p\\in\\mathbb{Q}[X]$，使得 $p$ 在 $\\mathbb{Q}[X]$ 中整除 $D(G,X)$，且 $p$ 在 $\\mathbb{Q}$ 上的分裂域的伽罗瓦群在 $p$ 的四个根上的作用是忠实的，其像恰为全体偶置换组成的交错群 $A_4$？",
+      "title": "支配多项式的四次交错因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191151-4743-CosmeAlvarezZentenoAlternatingQuarticDomination",
+  "review_scope": {
+    "boundary_cases": "A graph on fewer than four vertices cannot supply the required quartic divisor. Monicity is a normalization of the rational factor, and separability over ℚ gives four distinct roots.",
+    "correspondence": {
+      "conclusion": "The splitting-field root action is injective and its range is the entire alternating group on the four distinct roots.",
+      "correspondence": "The natural number is an existential vertex count, Fin n labels the vertices, and the powerset filter implements the defining count. The range equality specifies the permutation action and all even permutations.",
+      "definitions": "Section 4 counts dominating subsets by cardinality. Section 1 describes the faithful splitting-field action on roots, and Section 6 uses it to specify a transitive subgroup.",
+      "hypotheses": "The chosen graph is finite, connected and simple. The chosen quartic is monic and irreducible over the rationals and divides the ordinary domination polynomial after coefficient coercion.",
+      "reviewer": "site-review-cB_zK6fcpUdl3g62sknviXQ9_fmr38tgClgOHFPdiFg",
+      "scope": "The source identifies an open case for one irreducible quartic factor. The quantifier is existential. The proof obligation is the positive existence claim for that factor.",
+      "source_statement": "In arXiv:2611.37797v1, Proposition 6.3 and the following paragraph on page 16 identify the alternating quartic action as a missing case for an irreducible factor of a connected graph’s domination polynomial."
+    },
+    "dependencies": "The target uses Mathlib for finite simple graphs, polynomials, splitting fields and permutation groups. The proof can cite the fixed Trureturing statement after identifying the two domination-polynomial definitions.",
+    "domains": "The graph is on Fin n, the ordinary domination polynomial is in ℤ[X], and its divisibility by p is tested in ℚ[X]. The permutation domain is the set of roots in the splitting field of p.",
+    "nonvacuity": "The formulation requires a witness to every conjunct. The fixed theorem supplies a connected graph on Fin 8 and the quartic factor, including injectivity and exact range.",
+    "preparer": "site-publication-801bb8265450a08bacfd2f0ca5a324d3866298eb",
+    "reviewer": "site-review-cB_zK6fcpUdl3g62sknviXQ9_fmr38tgClgOHFPdiFg",
+    "source_sha256": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23",
+    "target_digest": "fbf96fa5415f85943d4d0f03b130e9a8154450dd809138790e3066523cce434e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "§6, the paragraph immediately after Proposition 6.3 (printed and PDF p. 16). Proposition 6.3 specifies the irreducible-factor scope. The domination polynomial is defined at the start of §4 (p. 9).",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno identify the A₄ case as open in arXiv:2611.37797v1. TrureTuring contributors give an eight-vertex witness in D5.S3.Combinatorics.Graph.Domination.AlternatingQuarticFactor.exists_connected_domination_quartic_alternating at the cited revision.",
+    "revision": "801bb8265450a08bacfd2f0ca5a324d3866298eb",
+    "sha256": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23"
+  },
+  "source_digest": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23",
+  "sources": {
+    "README.md": {
+      "sha256": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The ordinary domination polynomial over the integers. -/\nnoncomputable def cosmeAlvarezZentenoDominationPolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℤ[X] := by\n  classical\n  let dominatingSets := Finset.univ.powerset.filter fun S : Finset (Fin n) =>\n    ∀ v, v ∈ (S : Set (Fin n)) ∨ ∃ w ∈ (S : Set (Fin n)), G.Adj v w\n  exact ∑ S ∈ dominatingSets, (X : ℤ[X]) ^ S.card\n\n/-- Cosme-Álvarez and Zenteno, arXiv:2611.37797v1, §6 after Proposition 6.3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : ℚ[X]),\n    G.Connected ∧ p.Monic ∧ p.natDegree = 4 ∧ Irreducible p ∧\n      p ∣ (cosmeAlvarezZentenoDominationPolynomial G).map (algebraMap ℤ ℚ) ∧\n      letI : Fact ((p.map (algebraMap ℚ p.SplittingField)).Splits) :=\n        ⟨SplittingField.splits p⟩\n      letI : DecidableEq (p.rootSet p.SplittingField) := Classical.decEq _\n      Function.Injective (Gal.galActionHom p p.SplittingField) ∧\n        (Gal.galActionHom p p.SplittingField).range =\n          alternatingGroup (p.rootSet p.SplittingField)\n",
+    "state": "preparing",
+    "target_digest": "fbf96fa5415f85943d4d0f03b130e9a8154450dd809138790e3066523cce434e"
+  },
+  "target_id": "proposition"
+}

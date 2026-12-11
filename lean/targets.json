@@ -24,6 +24,30 @@
           "value": "此题询问连通图的支配多项式能否具有一个不可约因子，其四个根上的伽罗瓦作用恰为交错群。"
         }
       },
+      "review": {
+        "boundary_cases": "A graph on fewer than four vertices cannot supply the required quartic divisor. Monicity is a normalization of the rational factor, and separability over ℚ gives four distinct roots.",
+        "correspondence": {
+          "conclusion": "The splitting-field root action is injective and its range is the entire alternating group on the four distinct roots.",
+          "correspondence": "The natural number is an existential vertex count, Fin n labels the vertices, and the powerset filter implements the defining count. The range equality specifies the permutation action and all even permutations.",
+          "definitions": "Section 4 counts dominating subsets by cardinality. Section 1 describes the faithful splitting-field action on roots, and Section 6 uses it to specify a transitive subgroup.",
+          "hypotheses": "The chosen graph is finite, connected and simple. The chosen quartic is monic and irreducible over the rationals and divides the ordinary domination polynomial after coefficient coercion.",
+          "reviewer": "site-review-cB_zK6fcpUdl3g62sknviXQ9_fmr38tgClgOHFPdiFg",
+          "scope": "The source identifies an open case for one irreducible quartic factor. The quantifier is existential. The proof obligation is the positive existence claim for that factor.",
+          "source_statement": "In arXiv:2611.37797v1, Proposition 6.3 and the following paragraph on page 16 identify the alternating quartic action as a missing case for an irreducible factor of a connected graph’s domination polynomial."
+        },
+        "dependencies": "The target uses Mathlib for finite simple graphs, polynomials, splitting fields and permutation groups. The proof can cite the fixed Trureturing statement after identifying the two domination-polynomial definitions.",
+        "domains": "The graph is on Fin n, the ordinary domination polynomial is in ℤ[X], and its divisibility by p is tested in ℚ[X]. The permutation domain is the set of roots in the splitting field of p.",
+        "evidence": {
+          "audit_sha256": "0913c369c386a11110bd537a8b504a1c8ea4d881032be144a2f45f4ab5fe9ccd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5834ff3722c7047448f864d9d7d6d16353c58df4c86fa5f8af32ebd6ff5f2c92"
+        },
+        "nonvacuity": "The formulation requires a witness to every conjunct. The fixed theorem supplies a connected graph on Fin 8 and the quartic factor, including injectivity and exact range.",
+        "preparer": "site-publication-801bb8265450a08bacfd2f0ca5a324d3866298eb",
+        "reviewer": "site-review-cB_zK6fcpUdl3g62sknviXQ9_fmr38tgClgOHFPdiFg",
+        "source_sha256": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23",
+        "target_digest": "fbf96fa5415f85943d4d0f03b130e9a8154450dd809138790e3066523cce434e"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "801bb8265450a08bacfd2f0ca5a324d3866298eb",
         "sha256": "6cdaa663beff68c59acd5d1b5fa240cc265ba5af47d31f95bb3d91991f91ef23"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fbf96fa5415f85943d4d0f03b130e9a8154450dd809138790e3066523cce434e"
     }
   }
